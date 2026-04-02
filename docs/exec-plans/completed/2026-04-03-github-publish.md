@@ -7,7 +7,7 @@ Add a root `README.md` that makes the repository self-explanatory on GitHub, the
 ## Context
 
 - Repo root: `E:\Projects\HarnessEngineering`
-- Local Git state already exists with commit `c5beee0` on branch `master`.
+- Local Git state started at commit `c5beee0` on branch `master`.
 - No remote was configured when the task started.
 - GitHub CLI is not installed in this environment, so remote setup and push should use plain `git`.
 - Architecture reference: `docs/architecture/system-overview.md`
@@ -40,19 +40,25 @@ Write a concise repository README based on the existing harness docs, then confi
 - `git push -u origin main`
 - `git branch -vv`
 
+## Evidence
+
+- Added `README.md` and committed it with `docs: add repo README before GitHub publish`.
+- `git ls-remote https://github.com/geeky118/HarnessEngineering.git` returned no refs before push.
+- `git push -u origin main` succeeded and created `origin/main`.
+- Final local state showed `## main...origin/main`.
+- Final branch tracking showed `* main a37d32c [origin/main] docs: add repo README before GitHub publish`.
+
 ## Decisions
 
 - Use plain `git` instead of `gh` because GitHub CLI is not installed.
 - Prefer `main` as the initial published branch for a newly connected remote.
 - Keep the README concise and point detailed operational guidance back to `AGENTS.md` and `docs/`.
+- Use escalated shell commands for Git metadata updates because the sandbox could not write inside `.git`.
 
 ## Risks
 
-- GitHub authentication may not be configured in this shell environment.
-- Network restrictions may require an escalated command to reach GitHub.
-- If the remote already has commits, a fetch/reconcile step may be needed before push.
+- Future Git mutations in this environment may still require escalated shell access because `.git` is sandbox-restricted.
 
 ## Open Questions
 
-- Whether the GitHub remote is empty or already contains content.
-- Whether local Git credentials are already configured for `github.com`.
+- None.
