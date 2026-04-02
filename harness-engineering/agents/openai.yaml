@@ -1,0 +1,4 @@
+interface:
+  display_name: "Harness Engineering"
+  short_description: "Harness-first coding with AGENTS, plans, and validation."
+  default_prompt: "Use $harness-engineering to bootstrap or upgrade this repository for harness-first agentic development."
